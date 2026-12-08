@@ -19,21 +19,23 @@ TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a53
 
-# Kernel
+# Kernel (mainline)
 BOARD_KERNEL_BASE := 0x80000000
-BOARD_KERNEL_CMDLINE += \
-    androidboot.hardware=qcom \
-    msm_rtb.filter=0x237 \
-    ehci-hcd.park=3 \
-    androidboot.bootdevice=7824900.sdhci \
-    loop.max_part=7 \
-    androidboot.boot_devices=soc/7824900.sdhci
-
-BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
-BOARD_KERNEL_PAGESIZE :=  2048
-BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x01000000 --tags_offset 0x00000100
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom loop.max_part=7 printk.devkmsg=on
+BOARD_KERNEL_CMDLINE += androidboot.bootdevice=7824900.mmc androidboot.boot_devices=soc@0/7824900.mmc
+BOARD_KERNEL_CMDLINE += androidboot.usbconfigfs=true androidboot.usbcontroller=7000000.usb
+BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
+# GPU microcode in /vendor/firmware, remote processor images under its
+# image/ link to the modem partition
+BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
+BOARD_KERNEL_IMAGE_NAME := Image.gz
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
+TARGET_KERNEL_CLANG_VERSION := r584948b
+# The CUDA/HIP path flags kernel.mk adds by default trip -Werror in mainline
+KERNEL_CC := CC=clang
 TARGET_KERNEL_SOURCE := kernel/xiaomi/msm8953
-TARGET_KERNEL_CONFIG := vendor/msm8953-perf_defconfig vendor/mi8953.config
+TARGET_KERNEL_CONFIG := msm8953_defconfig
 
 NEED_KERNEL_MODULE_SYSTEM := true
 
