@@ -38,9 +38,9 @@ static const std::string led_paths[] {
 };
 
 static const std::string kLCDFile = "/sys/class/leds/lcd-backlight/brightness";
-static const std::string kLCDFile2 = "/sys/class/backlight/panel0-backlight/brightness";
+static const std::string kLCDFile2 = "/sys/class/backlight/backlight/brightness";
 static const std::string kLCDMaxFile = "/sys/class/leds/lcd-backlight/max_brightness";
-static const std::string kLCDMaxFile2 = "/sys/class/backlight/panel0-backlight/max_brightness";
+static const std::string kLCDMaxFile2 = "/sys/class/backlight/backlight/max_brightness";
 
 static int LCD_MaxBrightness = 0;
 static bool LED_UseRedAsWhite = false;

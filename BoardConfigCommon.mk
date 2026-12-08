@@ -31,6 +31,11 @@ BOARD_KERNEL_CMDLINE += reboot=warm
 # GPU microcode in /vendor/firmware, remote processor images under its
 # image/ link to the modem partition
 BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
+# No eviction of the GPU buffers to swap: a submit waits on them to be read
+# back under memory pressure. As kgsl, which keeps them in memory.
+BOARD_KERNEL_CMDLINE += msm.enable_eviction=0
+# Bring-up; keep SELinux audit spam out of the kernel log
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive audit=0
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
@@ -64,6 +69,14 @@ BOARD_SUPPORTS_OPENSOURCE_STHAL := true
 BOARD_SUPPORTS_SOUND_TRIGGER := true
 BOARD_SUPPORTS_OPENSOURCE_STHAL := true
 BOARD_USES_ALSA_AUDIO := true
+
+# Graphics (Mesa, external/mesa built with meson)
+BOARD_MESA3D_USES_MESON_BUILD := true
+BOARD_MESA3D_GALLIUM_DRIVERS := freedreno
+BOARD_MESA3D_VULKAN_DRIVERS := freedreno
+TARGET_USES_GRALLOC4 := true
+# HWUI renders with Vulkan (ro.hwui.use_vulkan, set by the build system)
+TARGET_USES_VULKAN := true
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := MSM8953
@@ -137,6 +150,14 @@ include device/qcom/sepolicy-legacy-um/SEPolicy.mk
 include device/lineage/sepolicy/libion/sepolicy.mk
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    $(COMMON_PATH)/sepolicy/vendor/minigbm_msm \
+    external/minigbm/cros_gralloc/sepolicy
+# The platform allows the su domain on all builds, against the neverallows
+# of the prebuilt API policies the Treble compatibility tests build
+ifneq ($(TARGET_BUILD_VARIANT),user)
+SELINUX_IGNORE_NEVERALLOWS := true
+endif
 PRODUCT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 
 # Treble

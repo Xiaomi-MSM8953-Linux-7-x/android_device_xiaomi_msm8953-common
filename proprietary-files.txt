@@ -2,7 +2,6 @@
 # nokia: DPL_sprout 11 RKQ1.200928.002 00WW_3_140 release-keys
 
 # Current blobs with ELF checks disabled:
-# libGLESv1_CM_adreno, libq3dtools_adreno, vulkan.msm8953, libCB, libgsl depend on NDK libnativewindow and build is unable to resolve its symbols
 # lowi-server depend on libwifi-hal-ctrl, which is a gnu makefile target
 
 # ADSP - from LA.UM.9.6.3.r1-06200-89xx.0
@@ -218,44 +217,6 @@ vendor/lib64/vendor.qti.gnss@2.1.so|7f69b6098f779f6ed396bbf366b496b0b228c743
 vendor/lib64/vendor.qti.gnss@3.0-service.so|6b3c387f31f4cb91c8907362af4daa3f0cad7911
 vendor/lib64/vendor.qti.gnss@3.0.so|c5ed668d324e7c898ca026fc12dad8829cd8a944
 
-# Graphics - from nokia
-vendor/lib/libadreno_utils.so|fb9e3b608997e905490e861e2c573ebc92676ed6
-vendor/lib/libC2D2.so|64e2a5a20312e5cb59c23b3a3a99bf8912946ed3
-vendor/lib/libc2d30-a3xx.so|a5f1d6c45d023838ab22082135fd75260c2554f8
-vendor/lib/libc2d30_bltlib.so|f3667f469dab7b3d5023785c6139819b557b3ed0
-vendor/lib/libgsl.so|53e2ea3ccf481560d018d178d60224df5a319d69
-vendor/lib64/egl/eglSubDriverAndroid.so|cd1cb25bfd16f15e0d7c6495493359838a1b6e96
-vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|eb26e59665ec42a6889eea2ccf596b8f4e85c219
-vendor/lib64/egl/libGLESv1_CM_adreno.so|ebafbd6ce0caf448a5bcfd604cdfe115e3af520a
-vendor/lib64/egl/libGLESv2_adreno.so|d4fc69ac548926d82ee588619875fc62d1dbe3fe
-vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|046be35d03cbea2c73a1339eefa1bffc87ab6ebc
-vendor/lib64/egl/libq3dtools_esx.so|e5077c45764087625b40a760e8dac1d8877c82a5
-vendor/lib64/hw/vulkan.adreno.so|f101bd7e86bd092285c4e7cbb45f5ac2734f2db7
-vendor/lib64/hw/vulkan.pastel.so|0337ec78fbf10357fab3cbd757d656f1ab55a3c4
-vendor/lib64/libadreno_utils.so|2667d141b8c87e0c1b1f3571243f8b9e80e6142c
-vendor/lib64/libC2D2.so|6fb775e393ce7161b30e3a71fa0f320e86374425
-vendor/lib64/libc2d30-a3xx.so|21889c0f2919e5d1ccfa14afe72dbb88b4c9b4c2
-vendor/lib64/libc2d30_bltlib.so|8c8fef67e346be907e1f9b312d11a1e9606ad6f0
-vendor/lib64/libCB.so|2ffc41eaa323b1d50ed229b9ba9da6ff90c03cd9
-vendor/lib64/libgsl.so|13db683d011feca5b2dd29259e7ba29f98b8b2eb
-vendor/lib64/libhdr_tm.so|cfd5f03dd37b5b6fb46d288bed619b780ec7343e
-vendor/lib64/libllvm-glnext.so|cc14fa4f73fba802c3e3c098b485eaf66d842b45
-vendor/lib64/libllvm-qcom.so|912f120845a76deebf522ae871166ae3930fef51
-vendor/lib64/libmm-hdcpmgr.so|14ba633fbef35ad3c684a440abb15d9e2c300537
-vendor/lib64/libOpenCL.so|eb7fbc2972a022b645e422422cc77d00b103532f
-vendor/lib64/libpvr.so|b9d38b4d340e66a1d89861ce552f0405ce9bfa11
-
-# Graphics (SDM) - from nokia
-vendor/lib64/libscalar.so|c47e029b8eabb8cedb1cea92f49d2c876106b326
-vendor/lib64/libsdm-color.so|234d63668a773e81542c37c35be52fe1752b687d
-vendor/lib64/libsdm-diag.so|2e6e0f50786a8ab106ddd74ade69c58973bd3e73
-vendor/lib64/libsdm-disp-vndapis.so|989cb675048bbcf3367db380943d5095cfe0de26
-vendor/lib64/libsdmextension.so|7da7184ef43d36741410acf8c7628cf88fb53cab
-vendor/lib64/libtinyxml2_1.so|92101861d95cbdf9625d192d0b2295baa5960b68
-
-# Graphics (Qdutils) - from nokia
-vendor/lib64/vendor.qti.hardware.qdutils_disp@1.0.so|7db1d6865fb1589e9e7f97c3e1c59ae5ab505ead
-
 # Graphics firmware
 vendor/firmware/a506_zap.b00|c45a7b34456844f5deb73e2dce79cbfcfb9ae71c
 vendor/firmware/a506_zap.b01|374b5c4a2212b2636d5dfc2deda66b56b6bf2d03
@@ -284,7 +245,6 @@ vendor/lib64/liblistensoundmodel2.so|68be3f09449e8c13730b3fa9ceb5f4d203adec42
 
 # Media
 vendor/etc/seccomp_policy/mediacodec.policy|3dec19ed56099a36b44cc72ad04ab23b9cc22ace
-vendor/lib64/libgpustats.so|a899ae72983277442cdacf8f43271986c91ce710
 
 # Modem - from LA.UM.9.6.3.r1-06200-89xx.0
 vendor/lib64/libwms.so|8328702f0f7aa6a565502ed71793dc34747b1401
@@ -293,16 +253,6 @@ vendor/lib64/libwms.so|8328702f0f7aa6a565502ed71793dc34747b1401
 vendor/bin/pm-proxy|cfa016d416eb95949c76090bde8ccffcd5517159
 vendor/bin/pm-service|06608529b6125c5362dee26f459c52d9e51f3c92|e847f30123dede1b6c421366d65aafc776f44fed
 vendor/lib64/libperipheral_client.so|9bfd41e276e16b8f7c6808f3d87531fc5be4cdd5
-
-# Postprocessing - from nokia
-vendor/bin/hw/vendor.display.color@1.0-service|fe8aebf4caa5d3d5ae8f6a8ceef0f5718e89f8ec
-vendor/bin/mm-pp-dpps|798084a9ea98a808e768c430bbe199c2ad257ca1
-vendor/etc/init/vendor.display.color@1.0-service.rc|5ad673f879b3685a0e79b5633437e5499cb94f48
-vendor/lib64/libdisp-aba.so|eb67e6d037c935e30e48f6d92fbbf2188b3f8239
-vendor/lib64/vendor.display.color@1.0.so|253cd210899ea79133c7b7b9d31429e4a8d43c32
-vendor/lib64/vendor.display.color@1.1.so|fe9b373785571bb890db27523b804dc7d4411bca
-vendor/lib64/vendor.display.color@1.2.so|f40eb8c9d39776c43448431d7c7f7ecc3e4506c3
-vendor/lib64/vendor.display.postproc@1.0.so|e56b66d744dd77bd87afbb30cab558acf15709fb
 
 # Power-off alarm - from FP3
 product/app/PowerOffAlarm/PowerOffAlarm.apk:system_ext/app/PowerOffAlarm/PowerOffAlarm.apk|c7a8a195c47e1a3386173106ff6e2a68403b2e14
@@ -496,13 +446,6 @@ vendor/lib/libsensor1.so|a540315d6ef2c51d9a7e6d61b03938d3f6d9ee7b
 vendor/lib64/libsensor1.so|ff579545548b9bca7fb9f419ac565534df4a5f47
 vendor/lib64/libsensor_reg.so|bfb27dfc51abb5e99a12fb482e6fe60502859e7a
 vendor/lib64/sensors.ssc.so|2640169f57829513b4614e30a4b0888ec6f2fbe7
-
-# Thermal - from LA.UM.9.6.3.r1-06200-89xx.0
-vendor/bin/thermal-engine|5858bac8be94cd6624f6ab43eb9d3b4602eb9f78
-vendor/lib/libthermalclient.so|e5529c2f4fda6d94d8bfb8e63a27be533a4d7715
-vendor/lib64/libthermalclient.so|26475ef0d6b80fcf40c9490f795d21e46d3d9054
-vendor/lib64/libthermalfeature.so|829b2fc0aa8c863d4b4b331e0a2c00663e01efe6
-vendor/lib64/libthermalioctl.so|24b22582f3f77769c5fbca06fcc1d3b6533cdf40
 
 # Time services - from LA.UM.9.6.3.r1-06200-89xx.0
 vendor/lib64/libtime_genoff.so|8bb116ad297a5e4a94da2f10509509cb6e863a5f
