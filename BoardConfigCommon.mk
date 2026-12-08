@@ -25,6 +25,9 @@ BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom loop.max_part=7 printk.devkmsg
 BOARD_KERNEL_CMDLINE += androidboot.bootdevice=7824900.mmc androidboot.boot_devices=soc@0/7824900.mmc
 BOARD_KERNEL_CMDLINE += androidboot.usbconfigfs=true androidboot.usbcontroller=7000000.usb
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
+# Warm resets: a cold (PSCI SYSTEM_RESET) one clears the RAM, and with it
+# the console log in pstore and the restart reason in IMEM
+BOARD_KERNEL_CMDLINE += reboot=warm
 # GPU microcode in /vendor/firmware, remote processor images under its
 # image/ link to the modem partition
 BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
@@ -120,6 +123,9 @@ TARGET_PRODUCT_PROP += $(COMMON_PATH)/product.prop
 TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 
 # Recovery
+# minui falls back to a 16 bpp buffer it then cannot draw to when the
+# format is left unset
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USERIMAGES_USE_EXT4 := true
 
