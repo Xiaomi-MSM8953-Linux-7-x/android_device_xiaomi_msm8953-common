@@ -217,6 +217,7 @@ PRODUCT_PACKAGES += \
     ueventd.qcom.rc
 
 PRODUCT_PACKAGES += \
+    init.bringup.adb.sh \
     init.class_main.sh \
     init.qcom.sh \
     init.qcom.post_boot.sh
