@@ -190,3 +190,6 @@ zygote.critical_window.minute=10
 
 # Fwk detect
 ro.vendor.qti.va_odm.support=1
+
+# TinyHAL drives the mainline Q6 sound card
+ro.hardware.audio.primary=tinyhal
