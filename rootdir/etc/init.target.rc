@@ -161,6 +161,14 @@ on early-boot
         qcom_q6v5_mss \
         rpmsg_wwan_ctrl \
         qcom_wcnss_pil wcnss_ctrl wcn36xx btqcomsmd
+    # Audio: the ADSP, its APR services and the codecs of the sound card.
+    # The card waits for every one of its components, the headphone
+    # amplifier among them.
+    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+        qcom_q6v5_pas apr q6core q6afe q6afe-clocks q6adm q6asm q6routing \
+        q6afe-dai q6asm-dai q6voice q6voice-dai \
+        snd-soc-msm8916-digital snd-soc-msm8916-analog snd-soc-max98927 \
+        snd-soc-simple-amplifier snd-soc-apq8016-sbc
     start vendor.wlan_mac
 
 service vendor.wlan_mac /vendor/bin/init.mi8953.wlan_mac.sh
