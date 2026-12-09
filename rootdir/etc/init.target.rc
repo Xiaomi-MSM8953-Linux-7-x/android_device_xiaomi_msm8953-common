@@ -80,13 +80,16 @@ mkdir /data/vendor/camera 0770 camera camera
 mkdir /data/misc/camera 0770 camera camera
 
 #start camera server as daemon
+# Needs the msm-4.19 camera stack, see the camera HAL
 service qcamerasvr /system/vendor/bin/mm-qcamera-daemon
     class main
     user camera
     group camera system inet input graphics
     task_profiles ServiceCapacityLow
+    disabled
 
 #Start up peripheral manager
+# Needs the msm-4.19 subsystem restart interface
 service vendor.per_mgr /vendor/bin/pm-service
     class core
     user system
@@ -94,6 +97,7 @@ service vendor.per_mgr /vendor/bin/pm-service
     capabilities NET_BIND_SERVICE
     ioprio rt 4
     task_profiles ServiceCapacityLow
+    disabled
 
 service vendor.per_proxy /vendor/bin/pm-proxy
     class core
@@ -109,10 +113,12 @@ on property:init.svc.vendor.per_mgr=running
 on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
+# Needs /dev/adsprpc-smd and ION of msm-4.19
 service adsprpcd /system/vendor/bin/adsprpcd
    class main
    user media
    group media
+    disabled
 
 service wcnss-service /system/vendor/bin/wcnss_service
     class main
