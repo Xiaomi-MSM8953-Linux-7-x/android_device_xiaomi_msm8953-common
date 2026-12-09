@@ -79,8 +79,11 @@ PRODUCT_COPY_FILES += \
 	frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
 	frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml
 
-# Bluetooth
+# Bluetooth: the AOSP HAL drives the WCN3680 through the btqcomsmd hci0,
+# whose public address bdaddr sets
 PRODUCT_PACKAGES += \
+    android.hardware.bluetooth-service.default \
+    bdaddr \
     vendor.qti.hardware.bluetooth_audio@2.0.vendor \
 
 # Camera
@@ -215,9 +218,17 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     init.bringup.adb.sh \
+    init.mi8953.wlan_mac.sh \
     init.class_main.sh \
     init.qcom.sh \
     init.qcom.post_boot.sh
+
+# Modem: remote file systems and the TFTP server it reads its files from
+PRODUCT_PACKAGES += \
+    qrtr-cfg \
+    qrtr-lookup \
+    rmtfs \
+    tqftpserv
 
 # RIL
 PRODUCT_PACKAGES += \
@@ -233,6 +244,7 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     external/tinyhal \
     hardware/lineage/interfaces/power-libperfmgr \
+    hardware/mainline/qcom \
     hardware/qcom-caf/common/libqti-perfd-client \
     hardware/xiaomi
 
@@ -285,13 +297,17 @@ PRODUCT_COPY_FILES += \
 # Wifi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
-    libcld80211:64 \
-    libwifi-hal-ctrl:64 \
+    wifi_vendor_hal_mi8953.xml \
+    libwpa_client \
     hostapd \
-    wcnss_service \
     wificond \
     wpa_supplicant \
     wpa_supplicant.conf
+
+# The driver commands of wpa_supplicant (BOARD_WPA_SUPPLICANT_PRIVATE_LIB),
+# built with CFI as wpa_supplicant is, which calls into them
+PRODUCT_CFI_INCLUDE_PATHS += \
+    device/xiaomi/msm8953-common/wifi/wpa_supplicant_8_lib
 
 PRODUCT_PACKAGES += \
     WifiOverlayMi8953 \
@@ -310,6 +326,10 @@ PRODUCT_PACKAGES += \
     firmware_WCNSS_qcom_wlan_nv.bin_symlink \
     firmware_WCNSS_wlan_dictionary.dat_symlink \
     firmware_wlan_mac.bin_symlink
+
+# Remote processor images, under the kernel firmware search path
+PRODUCT_PACKAGES += \
+    firmware_image_symlink
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/msm8953-common/msm8953-common-vendor.mk)

@@ -48,8 +48,6 @@ KERNEL_CC := CC=clang
 TARGET_KERNEL_SOURCE := kernel/xiaomi/msm8953
 TARGET_KERNEL_CONFIG := msm8953_defconfig
 
-NEED_KERNEL_MODULE_SYSTEM := true
-
 # Audio
 AUDIO_FEATURE_ENABLED_ANC_HEADSET := true
 AUDIO_FEATURE_ENABLED_ALAC_OFFLOAD := true
@@ -171,21 +169,12 @@ BOARD_VNDK_VERSION := current
 # Only needed for signing
 BOARD_AVB_ENABLE := false
 
-# Wi-Fi
-BOARD_HAS_QCOM_WLAN := true
+# Wi-Fi (wcn36xx over nl80211, no prima driver commands or firmware modes)
 BOARD_HOSTAPD_DRIVER := NL80211
-BOARD_HOSTAPD_PRIVATE_LIB := //hardware/qcom-caf/wlan/qcwcn:lib_driver_cmd_qcwcn
-BOARD_WLAN_DEVICE := qcwcn
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
-BOARD_WPA_SUPPLICANT_PRIVATE_LIB := //hardware/qcom-caf/wlan/qcwcn:lib_driver_cmd_qcwcn
+# The country code of the framework, through nl80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_mi8953
 PRODUCT_VENDOR_MOVE_ENABLED := true
-TARGET_USES_QCOM_WCNSS_QMI := true
-TARGET_WCNSS_QMI_INCLUDE_DIR := $(COMMON_PATH)/wifi/include
-WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}}
-WIFI_DRIVER_STATE_CTRL_PARAM := "/sys/module/wlan/parameters/fwpath"
-WIFI_DRIVER_STATE_ON := ""
-WIFI_DRIVER_STATE_OFF := ""
-WIFI_AVOID_IFACE_RESET_MAC_CHANGE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 

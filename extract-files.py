@@ -20,6 +20,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/xiaomi/msm8953-common',
+    'hardware/mainline/qcom',
     'hardware/qcom-caf/msm8953',
     'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/commonsys-intf/display',

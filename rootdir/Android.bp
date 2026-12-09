@@ -52,6 +52,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "init.mi8953.wlan_mac.sh",
+    src: "bin/init.mi8953.wlan_mac.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.class_main.sh",
     src: "bin/init.class_main.sh",
     vendor: true,

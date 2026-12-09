@@ -120,11 +120,57 @@ service adsprpcd /system/vendor/bin/adsprpcd
    group media
     disabled
 
-service wcnss-service /system/vendor/bin/wcnss_service
-    class main
-    user system
-    group system wifi radio
+# Modem: rmtfs serves the EFS partitions and boots the modem once ready
+service vendor.rmtfs /vendor/bin/rmtfs -o /dev/block/by-name -P -s
+    class core
+    user root
+    group system
+    stdio_to_kmsg
+    disabled
+
+service vendor.tqftpserv /vendor/bin/tqftpserv
+    class core
+    user root
+    group system
+    stdio_to_kmsg
+    disabled
+
+on post-fs-data
+    mkdir /data/vendor/tmp
+    mkdir /data/vendor/tmp/tqftpserv
+    mkdir /data/vendor/readonly
+    mkdir /data/vendor/readonly/firmware
+    mkdir /data/vendor/readonly/firmware/image
+    mkdir /data/vendor/readwrite
+    start vendor.tqftpserv
+    start vendor.rmtfs
+
+on shutdown
+    stop vendor.rmtfs
+
+# Mainline drivers that load firmware from /vendor/firmware or the modem
+# partition are modules: load them once the partitions are mounted.
+on early-boot
+    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+        qcom_pd_mapper qcom_memshare qcom_q6v5_mss qcom_bam_dmux rmnet \
+        rpmsg_wwan_ctrl \
+        qcom_wcnss_pil wcnss_ctrl wcn36xx btqcomsmd
+    start vendor.wlan_mac
+
+service vendor.wlan_mac /vendor/bin/init.mi8953.wlan_mac.sh
+    user root
+    group root
+    capabilities NET_ADMIN
     oneshot
+    disabled
+
+# The Qualcomm Bluetooth HAL talks to the vendor hci_smd transport
+service vendor.bluetooth-1-0-qti /vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti
+    override
+    class hal
+    user bluetooth
+    group bluetooth
+    disabled
 
 service vendor.imsqmidaemon /system/vendor/bin/imsqmidaemon
     class main
