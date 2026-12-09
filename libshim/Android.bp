@@ -1,0 +1,14 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// netmgrd picks its rmnet configuration path by kernel version: have it
+// take the one of the 4.19 kernel it was built for
+cc_library_shared {
+    name: "libshim_netmgrd",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["netmgrd_kver.c"],
+    cflags: ["-Wall", "-Werror"],
+}

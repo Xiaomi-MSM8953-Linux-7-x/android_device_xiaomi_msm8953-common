@@ -151,6 +151,8 @@ on shutdown
 # Mainline drivers that load firmware from /vendor/firmware or the modem
 # partition are modules: load them once the partitions are mounted.
 on early-boot
+    # ipa2-lite is left out: with it loaded the modem stalls in its
+    # initialization and is restarted by its watchdog every 40 seconds
     exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         qcom_pd_mapper qcom_memshare qcom_q6v5_mss qcom_bam_dmux rmnet \
         rpmsg_wwan_ctrl \

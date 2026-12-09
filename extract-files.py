@@ -55,6 +55,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcutils_shim.so'),
     ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
         .add_needed('libgui_shim.so'),
+    'vendor/bin/netmgrd': blob_fixup()
+        .add_needed('libshim_netmgrd.so'),
     'vendor/bin/pm-service': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v33.so'),
     ('vendor/etc/data/dsi_config.xml', 'vendor/etc/data/netmgr_config.xml'): blob_fixup()

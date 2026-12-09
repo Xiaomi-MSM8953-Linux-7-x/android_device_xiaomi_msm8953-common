@@ -232,6 +232,7 @@ PRODUCT_PACKAGES += \
 
 # RIL
 PRODUCT_PACKAGES += \
+    libshim_netmgrd \
     CarrierConfigOverlayMi8953
 
 # Sensors
