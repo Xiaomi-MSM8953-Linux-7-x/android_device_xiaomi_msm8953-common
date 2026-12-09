@@ -151,10 +151,14 @@ on shutdown
 # Mainline drivers that load firmware from /vendor/firmware or the modem
 # partition are modules: load them once the partitions are mounted.
 on early-boot
-    # ipa2-lite is left out: with it loaded the modem stalls in its
-    # initialization and is restarted by its watchdog every 40 seconds
+    # The modem uses the IPA itself and waits for the driver while it
+    # initializes: rmtfs starts it as soon as its remote processor shows
+    # up, so the IPA driver has to be there first. Started the other way
+    # round the modem stalls and is restarted by its watchdog.
     exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
-        qcom_pd_mapper qcom_memshare qcom_q6v5_mss qcom_bam_dmux rmnet \
+        qcom_pd_mapper qcom_memshare ipa2-lite rmnet
+    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+        qcom_q6v5_mss \
         rpmsg_wwan_ctrl \
         qcom_wcnss_pil wcnss_ctrl wcn36xx btqcomsmd
     start vendor.wlan_mac
@@ -163,6 +167,15 @@ service vendor.wlan_mac /vendor/bin/init.mi8953.wlan_mac.sh
     user root
     group root
     capabilities NET_ADMIN
+    oneshot
+    disabled
+
+# The DUN port bridge needs the vendor USB gadget and SMD control ports
+service vendor.port-bridge /system/vendor/bin/port-bridge
+    override
+    class main
+    user radio
+    group radio system inet
     oneshot
     disabled
 

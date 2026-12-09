@@ -126,13 +126,15 @@ case "$baseband" in
 
     case "$datamode" in
         "tethered")
-            start vendor.dataqti
+            # The tethering daemon drives the vendor rmnet and USB gadget
+            # control ports, which the mainline kernel does not have
             if [ "$low_ram" != "true" ]; then
               start vendor.dataadpl
             fi
             ;;
         "concurrent")
-            start vendor.dataqti
+            # The tethering daemon drives the vendor rmnet and USB gadget
+            # control ports, which the mainline kernel does not have
             if [ "$low_ram" != "true" ]; then
               start vendor.dataadpl
             fi
