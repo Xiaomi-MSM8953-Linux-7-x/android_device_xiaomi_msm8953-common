@@ -1,4 +1,4 @@
-# USB gadget on the mainline kernel: FunctionFS adb, MTP and PTP over the
+# USB gadget on the mainline kernel: FunctionFS adb, MTP and PTP, and RNDIS over the
 # DWC3 UDC. The Qualcomm gadget functions (diag, rmnet_bam, qdss, cser)
 # of msm-4.19 do not exist there. AOSP init.usb.configfs.rc binds the UDC.
 
@@ -63,6 +63,31 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=ptp,adb && property:s
 
 on property:sys.usb.config=adb && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idProduct 0x4ee7
+
+# USB tethering: AOSP init.usb.configfs.rc removes rndis.gs4 with each change
+# of the configuration and creates and links it again after these. Windows
+# binds its RNDIS driver by the Microsoft OS descriptors of the function.
+on property:sys.usb.config=rndis && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/idProduct 0x4ee3
+    write /config/usb_gadget/g1/os_desc/use 1
+    mkdir /config/usb_gadget/g1/functions/rndis.gs4
+    write /config/usb_gadget/g1/functions/rndis.gs4/ifname "rndis%d"
+    write /config/usb_gadget/g1/functions/rndis.gs4/os_desc/interface.rndis/compatible_id "RNDIS"
+    write /config/usb_gadget/g1/functions/rndis.gs4/os_desc/interface.rndis/sub_compatible_id "5162001"
+
+on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/idProduct 0x4ee4
+    write /config/usb_gadget/g1/os_desc/use 1
+    mkdir /config/usb_gadget/g1/functions/rndis.gs4
+    write /config/usb_gadget/g1/functions/rndis.gs4/ifname "rndis%d"
+    write /config/usb_gadget/g1/functions/rndis.gs4/os_desc/interface.rndis/compatible_id "RNDIS"
+    write /config/usb_gadget/g1/functions/rndis.gs4/os_desc/interface.rndis/sub_compatible_id "5162001"
+
+on property:sys.usb.config=ncm && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/idProduct 0x4eeb
+
+on property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/idProduct 0x4eec
 
 on property:sys.usb.config=midi && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idProduct 0x4ee8
