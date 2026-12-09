@@ -59,8 +59,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libshim_netmgrd.so'),
     'vendor/bin/pm-service': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v33.so'),
-    ('vendor/etc/data/dsi_config.xml', 'vendor/etc/data/netmgr_config.xml'): blob_fixup()
+    'vendor/etc/data/dsi_config.xml': blob_fixup()
         .fix_xml(),
+    'vendor/etc/data/netmgr_config.xml': blob_fixup()
+        .fix_xml()
+        .regex_replace(r'(aggregation_protocol" type="int">) 7 <', r'\1 5 <'),
     'vendor/etc/init/cnd.rc': blob_fixup()
         .add_line_if_missing('    capabilities NET_ADMIN'),
     ('vendor/lib64/mediadrm/libwvdrmengine.so', 'vendor/lib64/libwvhidl.so'): blob_fixup()
