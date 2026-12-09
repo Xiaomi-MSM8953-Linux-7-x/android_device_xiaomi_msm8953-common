@@ -18,7 +18,11 @@ getprop ro.product.vendor.manufacturer > $G/strings/0x409/manufacturer
 getprop ro.product.vendor.model > $G/strings/0x409/product
 echo adb > $G/configs/b.1/strings/0x409/configuration
 
+# init services run with umask 077, and adbd looks for ep0 after it has
+# dropped to shell
 mkdir -p /dev/usb-ffs/adb
+chown shell:shell /dev/usb-ffs /dev/usb-ffs/adb
+chmod 0775 /dev/usb-ffs
 mount -t functionfs -o uid=2000,gid=2000 adb /dev/usb-ffs/adb
 ln -s $G/functions/ffs.adb $G/configs/b.1/f1
 
