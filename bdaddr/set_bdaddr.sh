@@ -25,10 +25,9 @@ then
   BTADDR=$(cat "${BTPATH}")
 fi
 
-# Get the unique board serial number from /proc/cmdline or
-# /proc/bootconfig, prepend '0's to the serial number to
-# fill 5 LSBs of the BT address and prepend "C0" as MSB to
-# prepare a 6 byte Bluetooth Random Static Address. Reference:
+# Take the last ten hex digits of the board serial number from
+# /proc/cmdline and prepend "C0" as MSB to prepare a 6 byte Bluetooth
+# Random Static Address. Reference:
 # https://www.bluetooth.com/wp-content/uploads/2022/05/Bluetooth_LE_Primer_Paper.pdf [Page 23]
 #
 # Format the output in xx:xx:xx:xx:xx:xx format for the
@@ -36,16 +35,17 @@ fi
 
 if [ -z "${BTADDR}" ]
 then
-  BTADDR=`/vendor/bin/cat /proc/cmdline | /vendor/bin/grep -o serialno.* |\
-	  /vendor/bin/cut -f2 -d'=' | /vendor/bin/awk '{printf("c0%010s\n", $1)}' |\
-	  /vendor/bin/sed 's/\(..\)/\1:/g' | /vendor/bin/sed '$s/:$//'`
+  SERIAL=`/vendor/bin/sed -n "s/.*androidboot\.serialno=\([^ ]*\).*/\1/p" /proc/cmdline |\
+	  /vendor/bin/tr -c -d "0-9a-fA-F"`
+  BTADDR=`/vendor/bin/printf "c0%010s" "${SERIAL}" | /vendor/bin/tr " " "0" |\
+	  /vendor/bin/sed "s/^c0.*\(..........\)$/c0\1/" |\
+	  /vendor/bin/sed "s/\(..\)/\1:/g" | /vendor/bin/sed "s/:$//"`
 fi
-if [ -z "${BTADDR}" ]
-then
-  BTADDR=`/vendor/bin/cat /proc/bootconfig | /vendor/bin/grep -o serialno.* |\
-	  /vendor/bin/cut -f2 -d'=' | /vendor/bin/cut -c 3-10 |\
-	  /vendor/bin/awk '{printf("c0%010s\n", $1)}' |\
-	  /vendor/bin/sed 's/\(..\)/\1:/g' | /vendor/bin/sed '$s/:$//'`
-fi
+
+# The controller only shows up once the WCNSS has booted
+for i in $(/vendor/bin/seq 1 60); do
+  [ -e /sys/class/bluetooth/hci0 ] && break
+  /vendor/bin/sleep 0.5
+done
 
 /vendor/bin/hw/bdaddr "${BTADDR}"
