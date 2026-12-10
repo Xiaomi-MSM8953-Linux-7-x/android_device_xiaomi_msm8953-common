@@ -121,6 +121,9 @@ debug.stagefright.c2-poolmask=0xf50000
 # The V4L2 Codec2 HAL serves AIDL only, which the framework skips below
 # vendor API level 202404 unless selected
 media.c2.hal.selection=aidl
+# The V4L2 Codec2 HAL opens every video device to find Venus; keep it off
+# the nodes of the camera stack, where an open starts a camera session
+ro.vendor.v4l2_codec2.skip_devices=msm-
 # The V4L2 Codec2 HAL lists only the codecs turned on here: those of Venus
 # in media_codecs_c2.xml
 ro.vendor.v4l2_codec2.decode_concurrent_instances=8
