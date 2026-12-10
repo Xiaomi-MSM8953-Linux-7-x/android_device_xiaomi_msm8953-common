@@ -80,13 +80,11 @@ mkdir /data/vendor/camera 0770 camera camera
 mkdir /data/misc/camera 0770 camera camera
 
 #start camera server as daemon
-# Needs the msm-4.19 camera stack, see the camera HAL
 service qcamerasvr /system/vendor/bin/mm-qcamera-daemon
-    class main
+    class late_start
     user camera
     group camera system inet input graphics
     task_profiles ServiceCapacityLow
-    disabled
 
 #Start up peripheral manager
 # Needs the msm-4.19 subsystem restart interface
@@ -172,6 +170,9 @@ on early-boot
     # Video: the Venus decoder and encoder
     exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         venus-core venus-dec venus-enc
+    # Camera: the flash LED of the PMIC
+    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+        leds-qcom-flash-v1
     start vendor.wlan_mac
 
 # Venus V4L2 Codec2 HAL: in the camera group that owns the /dev/video* nodes
