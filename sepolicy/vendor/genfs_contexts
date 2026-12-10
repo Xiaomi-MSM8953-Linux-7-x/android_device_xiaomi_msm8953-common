@@ -91,3 +91,6 @@ genfscon sysfs /devices/platform/soc/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,came
 # The panel backlight (PMI8950 WLED) the lights HAL sets
 genfscon sysfs /class/backlight	u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-03/200f000.spmi:pmic@3:leds@d800/backlight	u:object_r:sysfs_leds:s0
+
+# The venus video nodes of the mainline kernel
+genfscon sysfs /devices/platform/soc@0/1d00000.venus/video4linux				u:object_r:sysfs_graphics:s0

@@ -169,7 +169,20 @@ on early-boot
         q6afe-dai q6asm-dai q6voice q6voice-dai \
         snd-soc-msm8916-digital snd-soc-msm8916-analog snd-soc-max98927 \
         snd-soc-simple-amplifier snd-soc-apq8016-sbc
+    # Video: the Venus decoder and encoder
+    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+        venus-core venus-dec venus-enc
     start vendor.wlan_mac
+
+# Venus V4L2 Codec2 HAL: in the camera group that owns the /dev/video* nodes
+service android-hardware-media-c2-v4l2-hal /vendor/bin/hw/android.hardware.media.c2-service-v4l2
+    override
+    class hal
+    user media
+    group mediadrm drmrpc camera
+    ioprio rt 4
+    task_profiles ProcessCapacityHigh
+    setenv MESA_GLSL_CACHE_DISABLE 1
 
 service vendor.wlan_mac /vendor/bin/init.mi8953.wlan_mac.sh
     user root

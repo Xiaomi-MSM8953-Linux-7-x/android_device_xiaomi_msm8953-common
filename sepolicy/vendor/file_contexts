@@ -92,3 +92,6 @@
 
 # Security: the software Gatekeeper
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software	u:object_r:hal_gatekeeper_default_exec:s0
+
+# Video: the V4L2 Codec2 HAL of the Venus codecs
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-service-v4l2	u:object_r:mediacodec_exec:s0
