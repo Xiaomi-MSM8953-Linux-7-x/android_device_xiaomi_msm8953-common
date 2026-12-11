@@ -60,6 +60,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
     audio.primary.tinyhal \
+    tinycap \
+    tinymix \
+    tinyplay \
     audio.r_submix.default \
     audio.usb.default
 
