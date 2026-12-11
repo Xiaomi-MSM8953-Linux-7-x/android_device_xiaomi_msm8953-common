@@ -167,6 +167,11 @@ on early-boot
         q6afe-dai q6asm-dai q6voice q6voice-dai \
         snd-soc-msm8916-digital snd-soc-msm8916-analog snd-soc-max98927 \
         snd-soc-simple-amplifier snd-soc-apq8016-sbc
+    # Sensors: the daemon hands the registry from persist to the ADSP,
+    # which reports no sensors until then. Have it wait for the ADSP
+    # rather than the ADSP for it, or the HAL asks too early and leaves
+    # the framework with an empty list.
+    start vendor.sensors.qti
     # Video: the Venus decoder and encoder
     exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         venus-core venus-dec venus-enc
