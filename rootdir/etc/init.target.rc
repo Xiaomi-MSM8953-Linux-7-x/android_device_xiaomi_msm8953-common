@@ -300,6 +300,14 @@ on post-fs-data
     mkdir /data/vendor/goodix 0770 system system
     mkdir /data/vendor/fpc 0770 system system
 
+on boot
+    # A realtime task asks schedutil for the highest frequency unless it is
+    # told how much it needs: with the screen on and nothing running the
+    # CPUs went from the lowest frequency to the highest and back 40 times
+    # a second, and spent 40 % of the time at the highest
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 96
+    write /proc/sys/kernel/sched_util_clamp_min 128
+
 on property:sys.boot_completed=1
     # Configure CPU scheduler
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
