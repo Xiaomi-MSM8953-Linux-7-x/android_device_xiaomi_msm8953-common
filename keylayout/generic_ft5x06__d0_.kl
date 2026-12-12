@@ -1,0 +1,6 @@
+# The keys under the display, which the edt-ft5x06 driver of the mainline
+# kernel reports itself (generic ft5x06 (d0)). Virtual keys, so that a
+# touch on them vibrates with the touch feedback.
+key 158    BACK		VIRTUAL
+key 172    HOME		VIRTUAL
+key 580    APP_SWITCH	VIRTUAL
