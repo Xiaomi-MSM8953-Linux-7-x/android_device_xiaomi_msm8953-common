@@ -99,3 +99,6 @@ genfscon sysfs /devices/platform/soc@0/1d00000.venus/video4linux				u:object_r:s
 
 # The GPU of the mainline kernel scales through devfreq
 genfscon sysfs /devices/platform/soc@0/1c00000.gpu/devfreq u:object_r:sysfs_devfreq:s0
+
+# The extcon of the PMI8950 charger on the mainline kernel
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:smbchager@1000/extcon u:object_r:sysfs_extcon:s0
