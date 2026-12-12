@@ -327,3 +327,10 @@ service vendor.bringup-adb /vendor/bin/init.bringup.adb.sh
 
 on post-fs && property:ro.debuggable=1
     start vendor.bringup-adb
+
+# Pet the APSS watchdog (qcom_wdt, 31 s at most): a hung system resets in
+# 30 s instead of staying frozen until the power key is held
+service watchdogd /system/bin/watchdogd 10 20
+    class core
+    oneshot
+    seclabel u:r:watchdogd:s0
