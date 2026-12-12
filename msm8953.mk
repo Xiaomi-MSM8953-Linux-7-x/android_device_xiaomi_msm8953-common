@@ -197,6 +197,7 @@ PRODUCT_PACKAGES += \
     SettingsOverlayMi8953 \
     SettingsProvidersOverlayMi8953 \
     SystemUIOverlayMi8953 \
+    MediaProviderOverlayMi8953 \
     TelephonyOverlayMi8953
 
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-lineage
