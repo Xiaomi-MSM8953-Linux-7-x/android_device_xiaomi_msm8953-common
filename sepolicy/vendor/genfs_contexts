@@ -96,3 +96,6 @@ genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-03/200f000.spmi:pmi
 
 # The venus video nodes of the mainline kernel
 genfscon sysfs /devices/platform/soc@0/1d00000.venus/video4linux				u:object_r:sysfs_graphics:s0
+
+# The GPU of the mainline kernel scales through devfreq
+genfscon sysfs /devices/platform/soc@0/1c00000.gpu/devfreq u:object_r:sysfs_devfreq:s0
