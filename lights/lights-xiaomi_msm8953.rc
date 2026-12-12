@@ -19,9 +19,14 @@ on early-boot
     chown system system /sys/class/backlight/panel0-backlight/brightness
 
     chown system system /sys/class/leds/button-backlight/brightness
+    chmod 0664 /sys/class/leds/button-backlight/brightness
 
 service vendor.light-xiaomi_msm8953 /vendor/bin/hw/android.hardware.lights-service.xiaomi_msm8953
     class hal
-    user system
+    # The delays of the timer trigger come and go with it and belong to root:
+    # run as root, with no capability, and reach what init gave to system
+    # through the group
+    user root
     group system
+    capabilities
     shutdown critical

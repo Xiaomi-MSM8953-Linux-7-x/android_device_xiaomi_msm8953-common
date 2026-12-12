@@ -44,6 +44,7 @@ private:
     void handleSpeakerBatteryLocked();
 
     bool setLedBreath(led_type led, uint32_t value);
+    bool setLedTimer(led_type led, uint32_t onMs, uint32_t offMs);
     bool setLedBrightness(led_type led, uint32_t value);
 
     bool IsLit(uint32_t color);
@@ -54,6 +55,7 @@ private:
     bool mButtonExists;
     bool mWhiteLed;
     bool mBreath;
+    bool mTimer;
     HwLightState mNotification;
     HwLightState mBattery;
 };

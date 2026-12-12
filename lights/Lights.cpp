@@ -30,7 +30,7 @@ namespace light {
 
 #define LED_PATH(led)                       "/sys/class/leds/" led "/"
 
-static const std::string led_paths[] {
+static std::string led_paths[] {
     [RED] = LED_PATH("red"),
     [GREEN] = LED_PATH("green"),
     [BLUE] = LED_PATH("blue"),
@@ -45,7 +45,11 @@ static const std::string kLCDMaxFile2 = "/sys/class/backlight/backlight/max_brig
 static int LCD_MaxBrightness = 0;
 static bool LED_UseRedAsWhite = false;
 
-static const std::string kButtonFile = "/sys/class/leds/button-backlight/brightness";
+static std::string kButtonFile = "/sys/class/leds/button-backlight/brightness";
+
+// The names of the LED class of the mainline kernel
+static const std::string kWhiteIndicator = LED_PATH("white:indicator");
+static const std::string kButtonFile2 = "/sys/class/leds/white:kbd_backlight/brightness";
 
 #define AutoHwLight(light) {.id = (int)light, .type = light, .ordinal = 0}
 
@@ -61,7 +65,11 @@ Lights::Lights() {
     std::string tempstr;
 
     mBacklightNode = !access(kLCDFile.c_str(), F_OK) ? kLCDFile : kLCDFile2;
+    if (access(kButtonFile.c_str(), F_OK))
+        kButtonFile = kButtonFile2;
     mButtonExists = !access(kButtonFile.c_str(), F_OK);
+    if (access((led_paths[WHITE] + "brightness").c_str(), F_OK))
+        led_paths[WHITE] = kWhiteIndicator;
     bool hasWhite = !access((led_paths[WHITE] + "brightness").c_str(), W_OK);
     bool hasGreen = !access((led_paths[GREEN] + "brightness").c_str(), W_OK);
     mWhiteLed = hasWhite || !hasGreen;
@@ -70,6 +78,11 @@ Lights::Lights() {
         mBreath = (!access(((LED_UseRedAsWhite ? led_paths[RED] : led_paths[WHITE]) + "blink").c_str(), W_OK) || !access(((LED_UseRedAsWhite ? led_paths[RED] : led_paths[WHITE]) + "breath").c_str(), W_OK));
     else
         mBreath = (!access(((mWhiteLed ? led_paths[WHITE] : led_paths[RED]) + "blink").c_str(), W_OK) || !access(((mWhiteLed ? led_paths[WHITE] : led_paths[RED]) + "breath").c_str(), W_OK));
+
+    // No blink or breath attribute there: the timer trigger blinks the LED,
+    // in hardware where the driver can, so through suspend too
+    mTimer = mWhiteLed && !LED_UseRedAsWhite && !mBreath &&
+             !access((led_paths[WHITE] + "trigger").c_str(), W_OK);
 
     ReadFileToString(!access(kLCDFile.c_str(), F_OK) ? kLCDMaxFile : kLCDMaxFile2, &tempstr, true);
     if (!tempstr.empty()) {
@@ -82,6 +95,7 @@ Lights::Lights() {
     LOG(INFO) << "mButtonExists = " << (mButtonExists ? "True" : "False") ;
     LOG(INFO) << "mWhiteLed = " << (mWhiteLed ? "True" : "False") ;
     LOG(INFO) << "mBreath = " << (mBreath ? "True" : "False") ;
+    LOG(INFO) << "mTimer = " << (mTimer ? "True" : "False") ;
     LOG(INFO) << "LCD_MaxBrightness = " << std::to_string(LCD_MaxBrightness) ;
     LOG(INFO) << "LED_UseRedAsWhite = " << (LED_UseRedAsWhite ? "True" : "False") ;
 }
@@ -143,7 +157,9 @@ void Lights::setSpeakerLightLocked(const HwLightState& state) {
     switch (state.flashMode) {
         case FlashMode::HARDWARE:
         case FlashMode::TIMED:
-            if (mWhiteLed) {
+            if (mTimer) {
+                rc = blink && setLedTimer(WHITE, state.flashOnMs, state.flashOffMs);
+            } else if (mWhiteLed) {
                 rc = setLedBreath(LED_UseRedAsWhite ? RED : WHITE, blink);
             } else {
                 if (!!red)
@@ -158,6 +174,8 @@ void Lights::setSpeakerLightLocked(const HwLightState& state) {
             FALLTHROUGH_INTENDED;
         case FlashMode::NONE:
         default:
+            if (mTimer)
+                WriteStringToFile("none", led_paths[WHITE] + "trigger");
             if (mWhiteLed) {
                 rc = setLedBrightness(LED_UseRedAsWhite ? RED : WHITE, RgbaToBrightness(state.color));
             } else {
@@ -183,6 +201,13 @@ bool Lights::setLedBreath(led_type led, uint32_t value) {
         return WriteToFile(led_paths[led] + "breath", value);
     else
         return WriteToFile(led_paths[led] + "blink", value);
+}
+
+bool Lights::setLedTimer(led_type led, uint32_t onMs, uint32_t offMs) {
+    // The trigger creates the two delays, at half a second each
+    return WriteStringToFile("timer", led_paths[led] + "trigger") &&
+           WriteToFile(led_paths[led] + "delay_on", onMs) &&
+           WriteToFile(led_paths[led] + "delay_off", offMs);
 }
 
 bool Lights::setLedBrightness(led_type led, uint32_t value) {
