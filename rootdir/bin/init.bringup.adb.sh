@@ -17,6 +17,9 @@ getprop ro.serialno > $G/strings/0x409/serialnumber
 getprop ro.product.vendor.manufacturer > $G/strings/0x409/manufacturer
 getprop ro.product.vendor.model > $G/strings/0x409/product
 echo adb > $G/configs/b.1/strings/0x409/configuration
+# Without it the configuration draws CONFIG_USB_GADGET_VBUS_DRAW, 2 mA, which
+# the charger takes for the input current limit: it turns the USB input off
+echo 500 > $G/configs/b.1/MaxPower
 
 # init services run with umask 077, and adbd looks for ep0 after it has
 # dropped to shell
