@@ -37,8 +37,6 @@ BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
 # No eviction of the GPU buffers to swap: a submit waits on them to be read
 # back under memory pressure. As kgsl, which keeps them in memory.
 BOARD_KERNEL_CMDLINE += msm.enable_eviction=0
-# Bring-up; keep SELinux audit spam out of the kernel log
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive audit=0
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
