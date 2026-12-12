@@ -28,9 +28,6 @@ BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom loop.max_part=7 printk.devkmsg
 BOARD_KERNEL_CMDLINE += androidboot.bootdevice=7824900.mmc androidboot.boot_devices=soc@0/7824900.mmc
 BOARD_KERNEL_CMDLINE += androidboot.usbconfigfs=true androidboot.usbcontroller=7000000.usb
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
-# Warm resets: a cold (PSCI SYSTEM_RESET) one clears the RAM, and with it
-# the console log in pstore and the restart reason in IMEM
-BOARD_KERNEL_CMDLINE += reboot=warm
 # GPU microcode in /vendor/firmware, remote processor images under its
 # image/ link to the modem partition
 BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
