@@ -10,3 +10,18 @@ allow qti_init_shell sysfs_mmc_host:file write;
 # post_boot sets the compute governor on the CPU->DDR latfloor devfreq
 # devices, which creates per-CPU kernel perf counters in this context.
 allow qti_init_shell self:perf_event cpu;
+
+# init.mi8953.wlan_mac.sh: the factory address on persist or the serial
+# number from the kernel command line, set through ifconfig
+allow qti_init_shell mnt_vendor_file:dir search;
+allow qti_init_shell mnt_vendor_file:file r_file_perms;
+allow qti_init_shell proc_cmdline:file r_file_perms;
+allow qti_init_shell sysfs_net:dir search;
+allow qti_init_shell sysfs_net:file r_file_perms;
+allow qti_init_shell self:capability net_admin;
+allow qti_init_shell self:udp_socket { create ioctl };
+allowxperm qti_init_shell self:udp_socket ioctl { SIOCGIFFLAGS SIOCSIFFLAGS SIOCSIFHWADDR };
+
+# init.qcom.post_boot.sh sets the eMMC read-ahead
+allow qti_init_shell sysfs_emmc:dir search;
+allow qti_init_shell sysfs_emmc:file rw_file_perms;

@@ -1,0 +1,23 @@
+# Mesa looks its options up as vendor.mesa.* in every process it is loaded in
+get_prop(domain, vendor_mesa_prop)
+
+# Lookups of services left out of the build, which only find nothing
+dontaudit vendor_dpmd default_android_hwservice:hwservice_manager find;
+
+# Mesa looks at the primary node too before taking the render node
+dontaudit { appdomain bootanim system_server } graphics_device:chr_file getattr;
+
+# libdmabufheap opens the ION device next to the DMA-BUF heaps in every
+# process it is loaded in; only the camera stack allocates from ION here
+dontaudit {
+    appdomain
+    bootanim
+    cameraserver
+    hal_graphics_allocator_default
+    hal_graphics_composer_default
+    mediacodec
+    mediaserver
+    mediaswcodec
+    surfaceflinger
+    system_server
+} ion_device:chr_file { getattr open read };

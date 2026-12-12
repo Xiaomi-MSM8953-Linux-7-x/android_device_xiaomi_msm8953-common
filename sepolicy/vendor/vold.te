@@ -1,1 +1,4 @@
 allow vold proc_touchpanel:dir r_dir_perms;
+
+# vold has the kernel send the uevents of the eMMC partitions again
+allow vold sysfs_emmc:file w_file_perms;

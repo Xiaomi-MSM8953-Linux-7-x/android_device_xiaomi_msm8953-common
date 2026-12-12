@@ -96,3 +96,70 @@
 # Video: the V4L2 Codec2 HAL of the Venus codecs
 /(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-service-v4l2	u:object_r:mediacodec_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.usb@1\.3-service\.msm8953		u:object_r:hal_usb_default_exec:s0
+
+# The by-name links ueventd labels the eMMC partitions through on the
+# mainline kernel; the legacy policy has them under platform/soc/7824900.sdhci
+/dev/block/platform/soc@0/7824900.mmc/by-name/fsg                      u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/fsc                      u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/modemst1                 u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/modemst2                 u:object_r:modem_efs_partition_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/ssd                      u:object_r:ssd_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/misc                     u:object_r:misc_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/system                   u:object_r:system_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/userdata                 u:object_r:userdata_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/dip                      u:object_r:dip_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/mdtp                     u:object_r:mdtp_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/config                   u:object_r:frp_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/boot                     u:object_r:boot_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/recovery                 u:object_r:recovery_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/cache                    u:object_r:cache_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/logdump                  u:object_r:logdump_partition:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/super                    u:object_r:super_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/persist                  u:object_r:persist_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/rawdump                  u:object_r:rawdump_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/aboot_[ab]               u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/boot_[ab]                u:object_r:boot_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/cmnlib_[ab]              u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/cmnlib64_[ab]            u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/devcfg_[ab]              u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/mdtp_[ab]                u:object_r:mdtp_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/keymaster_[ab]           u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/modem_[ab]               u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/dsp_[ab]                 u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/dtbo_[ab]                u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/pmic_[ab]                u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/rpm_[ab]                 u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/system_[ab]              u:object_r:system_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/tz_[ab]                  u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/ImageFv_[ab]             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/vendor_[ab]              u:object_r:system_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/sbl1_[ab]                u:object_r:xbl_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/recovery_[ab]            u:object_r:recovery_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/vbmeta_[ab]              u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/vbmeta_system_[ab]       u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/aboot             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/cmnlib             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/cmnlib64             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/devcfg             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/dsp             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/keymaster             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/lksecapp             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/rpm             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/sbl1             u:object_r:custom_ab_block_device:s0
+/dev/block/platform/soc@0/7824900.mmc/by-name/tz             u:object_r:custom_ab_block_device:s0
+
+# Firmware: the legacy policy only labels it under /vendor
+/system/vendor/firmware(/.*)?                                 u:object_r:vendor_firmware_file:s0
+
+# Bluetooth address
+/(vendor|system/vendor)/bin/hw/bdaddr                    u:object_r:set_bdaddr_exec:s0
+/(vendor|system/vendor)/bin/set_bdaddr\.sh               u:object_r:set_bdaddr_exec:s0
+
+# Mainline modem services
+/dev/qcom_rmtfs_mem[0-9]+                                u:object_r:rmtfs_device:s0
+/data/vendor/readonly(/.*)?                              u:object_r:tqftpserv_vendor_data_file:s0
+/data/vendor/readwrite(/.*)?                             u:object_r:tqftpserv_vendor_data_file:s0
+/data/vendor/tmp(/.*)?                                   u:object_r:tqftpserv_vendor_data_file:s0
+/(vendor|system/vendor)/bin/rmtfs                        u:object_r:rmtfs_exec:s0
+/(vendor|system/vendor)/bin/tqftpserv                    u:object_r:tqftpserv_exec:s0
+/(vendor|system/vendor)/bin/init\.mi8953\.wlan_mac\.sh     u:object_r:qti_init_shell_exec:s0

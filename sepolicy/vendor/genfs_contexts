@@ -102,3 +102,63 @@ genfscon sysfs /devices/platform/soc@0/1c00000.gpu/devfreq u:object_r:sysfs_devf
 
 # The extcon of the PMI8950 charger on the mainline kernel
 genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:smbchager@1000/extcon u:object_r:sysfs_extcon:s0
+
+# Mainline (7.3) sysfs: the legacy policy only knows the msm-4.19 paths
+
+# PMI8950 charger and fuel gauge
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:smbchager@1000/power_supply	u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:fuel-gauge@4000/power_supply	u:object_r:sysfs_batteryinfo:s0
+
+# RTC
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/rtc			u:object_r:sysfs_rtc:s0
+
+# Wakeup sources
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/wakeup			u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.0.auto/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.1.auto/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.2.auto/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.3.auto/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:pon@800/200f000.spmi:pmic@0:pon@800:pwrkey/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:smbchager@1000/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:smbchager@1000/power_supply/qcom-smbchg-usb/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:smbchager@1000/power_supply/qcom-smbchg-dc/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:fuel-gauge@4000/power_supply/qcom-battery/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/7000000.usb/wakeup					u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/c200000.remoteproc/wakeup				u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/virtual/android_usb/android0/wakeup					u:object_r:sysfs_wakeup:s0
+
+# GPU and display: libdrm reads the uevent of the DRM device
+genfscon sysfs /devices/platform/soc@0/1a00000.display-subsystem/1a01000.display-controller/uevent	u:object_r:sysfs_gpu:s0
+
+# Camera: the names of the msm-cam and sensor video nodes mm-qcamerad goes
+# through. The sensor nodes are numbered as they happen to probe; their
+# wakeup sources are in them.
+genfscon sysfs /class/video4linux								u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/1b00000.qcom,msm-cam/video4linux			u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@0/video4linux	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@1/video4linux	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@2/video4linux	u:object_r:sysfs_wakeup:s0
+
+# eMMC: the partitions fsck looks up, the revision, wear and statistics for
+# storaged, the queue limits init and init.qcom.post_boot.sh set
+genfscon sysfs /devices/platform/soc@0/7824900.mmc/mmc_host/mmc0/mmc0:0001/block/mmcblk0	u:object_r:sysfs_emmc:s0
+genfscon sysfs /devices/platform/soc@0/7824900.mmc/mmc_host/mmc0/mmc0:0001/rev				u:object_r:sysfs_emmc:s0
+genfscon sysfs /devices/platform/soc@0/7824900.mmc/mmc_host/mmc0/mmc0:0001/pre_eol_info			u:object_r:sysfs_emmc:s0
+genfscon sysfs /devices/platform/soc@0/7824900.mmc/mmc_host/mmc0/mmc0:0001/life_time			u:object_r:sysfs_emmc:s0
+
+# Remote processors rmtfs looks up; the network devices under them
+genfscon sysfs /class/remoteproc						u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/4080000.remoteproc/remoteproc				u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/4080000.remoteproc/modalias				u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/a204000.remoteproc/remoteproc				u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/a204000.remoteproc/modalias				u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/c200000.remoteproc/remoteproc				u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/c200000.remoteproc/modalias				u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/a204000.remoteproc/remoteproc/remoteproc0/remoteproc0:smd-edge/remoteproc0:smd-edge.WCNSS_CTRL.-1.-1/a204000.remoteproc:smd-edge:wcnss:wifi/net	u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc@0/a204000.remoteproc/remoteproc/remoteproc1/remoteproc1:smd-edge/remoteproc1:smd-edge.WCNSS_CTRL.-1.-1/a204000.remoteproc:smd-edge:wcnss:wifi/net	u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc@0/a204000.remoteproc/remoteproc/remoteproc2/remoteproc2:smd-edge/remoteproc2:smd-edge.WCNSS_CTRL.-1.-1/a204000.remoteproc:smd-edge:wcnss:wifi/net	u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc@0/7900000.ipa/net						u:object_r:sysfs_net:s0
+
+# The rmtfs shared memory
+genfscon sysfs /class/rmtfs							u:object_r:vendor_sysfs_rmtfs:s0
+genfscon sysfs /devices/platform/f2d00000.rmtfs/rmtfs				u:object_r:vendor_sysfs_rmtfs:s0

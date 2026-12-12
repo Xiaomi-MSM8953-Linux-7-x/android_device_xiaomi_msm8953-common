@@ -2,3 +2,10 @@ allow init proc_boot_reason:file r_file_perms;
 
 # init labels the /dev/block/by-name/logdump link, which is used as /metadata
 allow init logdump_partition:lnk_file relabelto;
+
+# The wifi and bootreceiver tracing instances of init.rc: on 7.3 tracefs
+# creates their files itself
+dontaudit init { debugfs_bootreceiver_tracing debugfs_wifi_tracing }:dir { add_name write };
+
+# The discard limit init.rc sets on the disk of userdata
+allow init sysfs_emmc:file w_file_perms;

@@ -1,3 +1,7 @@
 allow fsck logdump_partition:blk_file rw_file_perms;
 allow fsck sysfs_mmc_host:file r_file_perms;
 allow fsck sysfs_mmc_host:dir search;
+
+# fsck.f2fs looks the partition up in the sysfs of the eMMC
+allow fsck sysfs_emmc:dir search;
+allow fsck sysfs_emmc:file r_file_perms;

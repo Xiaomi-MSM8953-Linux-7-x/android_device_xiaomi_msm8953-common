@@ -16,3 +16,11 @@ allow mm-qcamerad sysfs:file r_file_perms;
 # The camera sysfs nodes are labeled sysfs_wakeup and sit on the path to
 # the CCI camera devices.
 allow mm-qcamerad sysfs_wakeup:dir search;
+
+# The names of the video nodes, the sensor ones among their wakeup sources
+r_dir_file(mm-qcamerad, sysfs_graphics)
+r_dir_file(mm-qcamerad, sysfs_wakeup)
+
+# The CPP module looks up a property nothing sets, which has no label of
+# its own; it runs with the default
+dontaudit mm-qcamerad default_prop:file r_file_perms;

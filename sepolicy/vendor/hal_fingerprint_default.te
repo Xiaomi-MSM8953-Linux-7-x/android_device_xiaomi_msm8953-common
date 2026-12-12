@@ -43,3 +43,7 @@ allow hal_fingerprint_default sysfs_spmi_dev:dir search;
 allow hal_fingerprint_default sysfs_wakeup:dir search;
 allow hal_fingerprint_default sysfs_spmi_dev:file r_file_perms;
 allow hal_fingerprint_default sysfs_wakeup:file r_file_perms;
+
+# The HAL goes through the modalias of every platform device for its sensor
+r_dir_file(hal_fingerprint_default, sysfs_rtc)
+r_dir_file(hal_fingerprint_default, vendor_sysfs_remoteproc)

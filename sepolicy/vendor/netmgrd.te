@@ -2,3 +2,7 @@ set_prop(netmgrd, vendor_xlat_prop)
 r_dir_file(netmgrd, sysfs_ssr)
 r_dir_file(netmgrd, sysfs_soc)
 get_prop(netmgrd, vendor_radio_prop)
+
+# The rmnet links are made and set up over rtnetlink, their RPS through sysfs
+allowxperm netmgrd self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
+allow netmgrd sysfs_net:file rw_file_perms;
