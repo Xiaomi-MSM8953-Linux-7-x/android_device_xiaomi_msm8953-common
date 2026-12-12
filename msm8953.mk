@@ -236,7 +236,6 @@ PRODUCT_PACKAGES += \
     ueventd.qcom.rc
 
 PRODUCT_PACKAGES += \
-    init.bringup.adb.sh \
     init.mi8953.wlan_mac.sh \
     init.class_main.sh \
     init.qcom.sh \

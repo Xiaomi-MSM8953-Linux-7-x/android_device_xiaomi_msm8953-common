@@ -153,16 +153,16 @@ on early-boot
     # initializes: rmtfs starts it as soon as its remote processor shows
     # up, so the IPA driver has to be there first. Started the other way
     # round the modem stalls and is restarted by its watchdog.
-    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         qcom_pd_mapper qcom_memshare ipa2-lite rmnet
-    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         qcom_q6v5_mss \
         rpmsg_wwan_ctrl \
         qcom_wcnss_pil wcnss_ctrl wcn36xx btqcomsmd
     # Audio: the ADSP, its APR services and the codecs of the sound card.
     # The card waits for every one of its components, the headphone
     # amplifier among them.
-    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         qcom_q6v5_pas apr q6core q6afe q6afe-clocks q6adm q6asm q6routing \
         q6afe-dai q6asm-dai q6voice q6voice-dai \
         snd-soc-msm8916-digital snd-soc-msm8916-analog snd-soc-max98927 \
@@ -173,10 +173,10 @@ on early-boot
     # the framework with an empty list.
     start vendor.sensors.qti
     # Video: the Venus decoder and encoder
-    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         venus-core venus-dec venus-enc
     # Camera: the flash LED of the PMIC
-    exec -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
         leds-qcom-flash-v1
     start vendor.wlan_mac
 
@@ -314,19 +314,6 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor schedutil
     # lower vfs cache pressure
     write /proc/sys/vm/vfs_cache_pressure 10
-    # Prefer idle CPUs for top-app tasks
-    write /dev/stune/top-app/schedtune.prefer_idle 1
-
-# Bring-up only: adb before init is through post-fs-data
-service vendor.bringup-adb /vendor/bin/init.bringup.adb.sh
-    user root
-    group root shell
-    seclabel u:r:su:s0
-    oneshot
-    disabled
-
-on post-fs && property:ro.debuggable=1
-    start vendor.bringup-adb
 
 # Pet the APSS watchdog (qcom_wdt, 31 s at most): a hung system resets in
 # 30 s instead of staying frozen until the power key is held

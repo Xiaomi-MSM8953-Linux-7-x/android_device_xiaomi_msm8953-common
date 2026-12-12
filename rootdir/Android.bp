@@ -46,12 +46,6 @@ prebuilt_etc {
 }
 
 sh_binary {
-    name: "init.bringup.adb.sh",
-    src: "bin/init.bringup.adb.sh",
-    vendor: true,
-}
-
-sh_binary {
     name: "init.mi8953.wlan_mac.sh",
     src: "bin/init.mi8953.wlan_mac.sh",
     vendor: true,
