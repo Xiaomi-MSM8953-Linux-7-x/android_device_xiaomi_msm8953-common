@@ -290,6 +290,10 @@ PRODUCT_BOOT_JARS += \
 PRODUCT_PACKAGES += \
     TimeKeep
 
+# Thermal
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.xiaomi_msm8953
+
 # USB HAL
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.3-service.msm8953
