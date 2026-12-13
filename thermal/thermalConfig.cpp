@@ -53,8 +53,10 @@ namespace thermal {
 	 * The thresholds are those of stock tissot (V10.0.24.0). Its thermal HAL
 	 * was the empty default module, so they come from its thermal-engine,
 	 * whose built-in msm8953 rules start mitigating the CPUs (SS-CPUS-ALL)
-	 * and the GPU (SS-GPU) at 95 C. Stock had no shutdown threshold of its
-	 * own and no rule on the battery temperature: those are left unset.
+	 * and the GPU (SS-GPU) at 95 C, and whose config limits the CPUs a little
+	 * at 40 C and more at 50 C of the case thermistor (SS-CASE-THERM). Stock
+	 * had no shutdown threshold of its own and no rule on the battery
+	 * temperature: those are left unset.
 	 */
 	std::vector<std::string> cpu_sensors_8953 =
 	{
@@ -93,6 +95,16 @@ namespace thermal {
 			{ "qcom-battery" },
 			"battery",
 			{},
+			true,
+		},
+		{
+			TemperatureType::SKIN,
+			{ "case-thermal" },
+			"skin",
+			{
+			[LIGHT] = 40000,
+			[MODERATE] = 50000,
+			},
 			true,
 		},
 	};
