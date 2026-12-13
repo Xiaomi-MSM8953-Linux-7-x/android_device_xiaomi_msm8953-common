@@ -94,13 +94,13 @@ void qti_healthd_board_init(struct healthd_config *hc)
 
 retry:
     if (!retries) {
-        KLOG_ERROR(LOG_TAG, "Cannot open battery/capacity, fd=%d\n", fd);
+        KLOG_ERROR(LOG_TAG, "Cannot open qcom-battery/capacity, fd=%d\n", fd);
         return;
     }
 
-    fd = open("/sys/class/power_supply/battery/capacity", 0440);
+    fd = open("/sys/class/power_supply/qcom-battery/capacity", 0440);
     if (fd >= 0) {
-        KLOG_INFO(LOG_TAG, "opened battery/capacity after %d retries\n", RETRY_COUNT - retries);
+        KLOG_INFO(LOG_TAG, "opened qcom-battery/capacity after %d retries\n", RETRY_COUNT - retries);
         while (retries) {
             ret = read(fd, &buf, 1);
             if(ret >= 0) {
