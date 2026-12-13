@@ -1,0 +1,34 @@
+//
+// Copyright (C) 2022-2025 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// The charging control of hardware/lineage/interfaces/health on the charger of
+// the mainline kernel, whose charge_behaviour node reads back as the list of
+// the behaviours with the current one in brackets
+cc_binary {
+    name: "vendor.lineage.health-service.xiaomi_msm8953",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["vendor.lineage.health-service.xiaomi_msm8953.rc"],
+    vintf_fragments: ["vendor.lineage.health-service.xiaomi_msm8953.xml"],
+    cflags: [
+        "-DHEALTH_CHARGING_CONTROL_CHARGING_PATH=\"/sys/class/power_supply/qcom-smbchg-usb/charge_behaviour\"",
+        "-DHEALTH_CHARGING_CONTROL_CHARGING_ENABLED=\"auto\"",
+        "-DHEALTH_CHARGING_CONTROL_CHARGING_DISABLED=\"inhibit-charge\"",
+        // inhibit-charge leaves the battery alone while the input goes on
+        // supplying the system
+        "-DHEALTH_CHARGING_CONTROL_SUPPORTS_BYPASS",
+        "-DHEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE",
+    ],
+    srcs: [
+        "service.cpp",
+        "ChargingControl.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "vendor.lineage.health-V2-ndk",
+    ],
+}

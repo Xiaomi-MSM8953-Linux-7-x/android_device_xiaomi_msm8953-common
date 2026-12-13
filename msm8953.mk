@@ -143,7 +143,8 @@ PRODUCT_COPY_FILES += \
 
 # Health
 PRODUCT_PACKAGES += \
-    android.hardware.health-service.xiaomi_msm8953
+    android.hardware.health-service.xiaomi_msm8953 \
+    vendor.lineage.health-service.xiaomi_msm8953
 
 ifneq ($(AB_OTA_UPDATER),true)
 PRODUCT_PACKAGES += \

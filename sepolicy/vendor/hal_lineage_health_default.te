@@ -1,0 +1,3 @@
+# Charging control on the charger of the mainline kernel
+allow hal_lineage_health_default sysfs_batteryinfo:dir r_dir_perms;
+allow hal_lineage_health_default sysfs_batteryinfo:file rw_file_perms;

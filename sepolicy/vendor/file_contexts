@@ -164,3 +164,4 @@
 /(vendor|system/vendor)/bin/tqftpserv                    u:object_r:tqftpserv_exec:s0
 /(vendor|system/vendor)/bin/init\.mi8953\.wlan_mac\.sh     u:object_r:qti_init_shell_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.xiaomi_msm8953	u:object_r:hal_thermal_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.health-service\.xiaomi_msm8953 u:object_r:hal_lineage_health_default_exec:s0
