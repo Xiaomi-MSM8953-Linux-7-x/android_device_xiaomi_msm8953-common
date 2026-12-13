@@ -162,3 +162,5 @@ genfscon sysfs /devices/platform/soc@0/7900000.ipa/net						u:object_r:sysfs_net
 # The rmtfs shared memory
 genfscon sysfs /class/rmtfs							u:object_r:vendor_sysfs_rmtfs:s0
 genfscon sysfs /devices/platform/f2d00000.rmtfs/rmtfs				u:object_r:vendor_sysfs_rmtfs:s0
+genfscon sysfs /devices/platform/soc@0/78b7000.i2c/i2c-1/1-0038/dt2w_enable	u:object_r:proc_touchpanel:s0
+genfscon sysfs /devices/platform/soc@0/78b7000.i2c/i2c-1/1-0038/wakeup	u:object_r:sysfs_wakeup:s0
