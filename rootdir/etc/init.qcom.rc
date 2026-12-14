@@ -487,3 +487,8 @@ service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service
     ioprio rt 4
     task_profiles ProcessCapacityHigh HighPerformance
     onrestart restart audioserver
+
+# userdebug starts a shell on /dev/console (the framebuffer tty here), and the
+# framework then shows the "console enabled" notification. Nothing uses it.
+on property:ro.debuggable=1
+    stop console
